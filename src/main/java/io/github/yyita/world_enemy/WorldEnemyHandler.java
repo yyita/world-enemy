@@ -14,14 +14,14 @@ import net.minecraft.world.entity.ai.sensing.SensorType;
 import net.minecraft.world.entity.npc.Villager;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.schedule.Activity;
-import net.minecraftforge.event.entity.EntityJoinLevelEvent;
+import net.minecraftforge.event.entity.living.MobSpawnEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 
 @net.minecraftforge.fml.common.Mod.EventBusSubscriber(modid = WorldEnemy.MOD_ID)
 public class WorldEnemyHandler
 {
     @SubscribeEvent
-    public static void onEntityJoinLevel(EntityJoinLevelEvent event)
+    public static void onFinalizeSpawn(MobSpawnEvent.FinalizeSpawn event)
     {
         if (event.getLevel().isClientSide())
             return;
