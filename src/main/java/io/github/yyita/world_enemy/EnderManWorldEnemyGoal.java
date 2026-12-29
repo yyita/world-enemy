@@ -24,23 +24,24 @@ public class EnderManWorldEnemyGoal extends NearestAttackableTargetGoal<Player>
 
     public void tick()
     {
-        super.tick();
-        LivingEntity target = this.enderMan.getTarget();
-        if (target == null)
-            return;
-        if (this.enderMan.isPassenger())
-            return;
-        if (this.enderMan.isLookingAtMe((Player) this.target))
+        if (this.target != null
+         && !this.enderMan.isPassenger())
         {
-            if (this.enderMan.distanceToSqr(this.target) < 16.0D)
-                this.enderMan.teleport();
-            this.teleportTime = 0;
+            if (this.enderMan.isLookingAtMe((Player) this.target))
+            {
+                if (this.target.distanceToSqr(this.enderMan) < 16.0D)
+                {
+                    this.enderMan.teleport();
+                }
+                this.teleportTime = 0;
+            }
+            else if (256.0D < this.target.distanceToSqr(this.enderMan)
+                  && this.adjustedTickDelay(30) <= this.teleportTime++
+                  && this.enderMan.teleportTowards(this.target))
+            {
+                this.teleportTime = 0;
+            }
         }
-        if (this.enderMan.distanceToSqr(target) <= 256.0D)
-            return;
-        if (this.adjustedTickDelay(30) < this.teleportTime++)
-            return;
-        if (this.enderMan.teleportTowards(target))
-            this.teleportTime = 0;
+        super.tick();
     }
 }
